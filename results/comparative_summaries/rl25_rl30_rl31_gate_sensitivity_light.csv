@@ -1,0 +1,4 @@
+run,raw_samples,valid_molecules,validity_from_saved_samples,unique_molecules,uniqueness,novelty_exact,unique_novelty_exact,nonempty_scaffold_count_unique,scaffold_novelty_unique_nonempty,unique_scaffold_count
+rl25_gate0.7,26651,26278,0.9860042775130389,26278,1.0,1.0,1.0,25953,0.926174238045698,23006
+rl30_gate0.6,6628,6551,0.9883826191913095,6551,1.0,1.0,1.0,6498,0.9296706678978147,5978
+rl31_gate0.8,53843,53657,0.9965455119514143,53657,1.0,1.0,1.0,52693,0.9447554703660828,47029

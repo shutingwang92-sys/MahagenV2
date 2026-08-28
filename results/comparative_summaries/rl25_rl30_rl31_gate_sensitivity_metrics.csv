@@ -1,0 +1,4 @@
+run,path,validity,uniqueness,novelty_exact,scaffold_novelty,n_total_samples,n_valid_samples,n_unique_valid_samples,all_molecules_valid_rows,sa_lt5_dedup_rows,valid_vs_all_molecules_delta,sa_lt5_dedup_fraction_of_valid
+rl25_gate0.7,${REPO_ROOT}/core/ckpts/rl_25_maha_property_quantity,0.9893437394469251,0.9967004209807714,0.9997345166306367,0.9237385761462253,26651,26367,26280,26278,23413,89,0.8879660181287216
+rl30_gate0.6,${REPO_ROOT}/core/ckpts/rl_30_maha_property_quantity_gate06,0.9888352444176222,0.9998474214220323,0.9996948428440647,0.92924165512998,6628,6554,6553,6551,5866,3,0.8950259383582545
+rl31_gate0.8,${REPO_ROOT}/core/ckpts/rl_31_maha_property_quantity_gate08,0.9969912523447801,0.999590171569084,0.9999441143048751,0.9446478365612611,53843,53681,53659,53657,48812,24,0.90929751681228

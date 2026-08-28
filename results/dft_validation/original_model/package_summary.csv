@@ -1,0 +1,10 @@
+metric,value
+dataset,original framework clean top100 selected by final-model DFT criterion
+task_count,100
+route_opt,"#p opt PBEPBE/def2SVP EmpiricalDispersion=GD3BJ SCF=(XQC,MaxCycle=256)"
+route_sp,"#p PBE1PBE/def2SVP geom=check guess=read SCF=(XQC,MaxCycle=256)"
+charge_multiplicity,0 1
+nprocshared_default,32
+memory_default,32GB
+slurm_max_concurrent,5
+initial_geometry_seed,42

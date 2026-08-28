@@ -1,0 +1,8 @@
+model,raw_generated,valid_reasonable_count,validity,analysis_physical_rows,dedup_rows,note
+rl25,26651,26367,0.9893437394469251,26278,23413,validity uses raw SELFIES validity; analysis rows are 89 fewer
+GAT+RNN+REINFORCE maha,3143,2957,0.9408208717785556,2957,1778,valid count approximated by all_molecules_physical rows
+GCN+RNN+PPO maha,47528,47229,0.9937089715536105,47229,23989,valid count approximated by all_molecules_physical rows
+GCN+Transformer+REINFORCE maha,2672,2559,0.9577095808383234,2559,658,valid count approximated by all_molecules_physical rows
+REINVENT4 ood-balanced,10000,9922,0.9922,9694,9689,validity from REINVENT4 raw sample summary
+GraphDiT,10000,1026,0.1026,1025,439,validity from GraphDiT overall stats
+MahaGen soft congen 18,4635,4572,0.9864077669902913,4572,3919,valid count approximated by all_molecules_physical rows

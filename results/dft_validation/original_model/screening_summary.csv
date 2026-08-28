@@ -1,0 +1,14 @@
+metric,value
+source_rows,3919
+source_SA_lt_5_rows,3919
+invalid_smiles,1
+canonical_valid_before_dedup,3918
+self_duplicates_removed_after_reward_sort,0
+canonical_unique_after_dedup,3918
+overlap_with_OE62_after_dedup,2110
+novel_clean_available,1479
+selected_topk,100
+novel_reason_ok,1479
+novel_reason_radical,315
+novel_reason_disallowed_explicit_heavy_h,8
+novel_reason_nonzero_total_charge,6

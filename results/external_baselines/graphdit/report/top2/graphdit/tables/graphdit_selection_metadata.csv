@@ -1,0 +1,4 @@
+dataset,scope,source_csv,raw_rows,unique_smiles_rows_used,selected_rows,selection
+graphdit,AllValid,${REPO_ROOT}/core/graphdit_opv/outputs/graphdit_samples_physical.csv,10000,1025,1025,all valid unique molecules sorted by common_score_pred_formula
+graphdit,Top1000,${REPO_ROOT}/core/graphdit_opv/outputs/graphdit_samples_physical.csv,10000,1025,1000,sorted by common_score_pred_formula using training-all means/stds; tie-break reward descending when available
+graphdit,Top10pct,${REPO_ROOT}/core/graphdit_opv/outputs/graphdit_samples_physical.csv,10000,1025,103,sorted by common_score_pred_formula using training-all means/stds; tie-break reward descending when available

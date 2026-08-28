@@ -1,0 +1,8 @@
+model,path,valid_physical_rows,dedup_rows,all_molecules_rows
+rl25,${REPO_ROOT}/core/ckpts/rl_25_maha_property_quantity/outputs,26278,23413,26278
+GAT+RNN+REINFORCE maha,${REPO_ROOT}/ablations/gat_rnn_reinforce/ckpts/gat_rnn_reinforce_maha_rl25_s42/outputs,2957,1778,2957
+GCN+RNN+PPO maha,${REPO_ROOT}/ablations/gcn_rnn_ppo/ckpts/gcn_rnn_ppo_maha_rl25_s42/outputs,47229,23989,47229
+GCN+Transformer+REINFORCE maha,${REPO_ROOT}/ablations/gcn_transformer_reinforce/ckpts/gcn_transformer_reinforce_maha_rl25_s42/outputs,2559,658,2559
+REINVENT4 ood-balanced,${REPO_ROOT}/core/reinvent4_opv/outputs/reinvent4-V2-ablation-ood-balanced,9694,9689,9694
+GraphDiT,${REPO_ROOT}/core/graphdit_opv/outputs,1025,439,1025
+MahaGen soft congen 18,${REPO_ROOT}/results/model_comparison/original_gcn_rnn_reinforce_chemprop/outputs,4572,3919,4572

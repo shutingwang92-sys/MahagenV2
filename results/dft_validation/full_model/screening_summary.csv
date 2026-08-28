@@ -1,0 +1,12 @@
+metric,value
+input_rows,23413
+invalid_smiles,0
+self_duplicates_removed_after_reward_sort,0
+novel_clean_available,7759
+selected_topk,100
+overlap_with_train_after_dedup,0
+novel_reason_radical,15551
+novel_reason_ok,7759
+novel_reason_disallowed_explicit_heavy_h,51
+novel_reason_nonzero_total_charge,51
+novel_reason_charged_atom,1

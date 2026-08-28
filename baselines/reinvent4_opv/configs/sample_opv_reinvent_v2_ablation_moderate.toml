@@ -1,0 +1,11 @@
+run_type = "sampling"
+device = "cuda:0"
+json_out_config = "configs/sample_opv_reinvent_v2_ablation_moderate.resolved.json"
+
+[parameters]
+model_file = "models/reinvent4-V2-ablation-moderate/opv_reinvent4_rl.chkpt"
+output_file = "outputs/reinvent4-V2-ablation-moderate/reinvent4_rl_samples.csv"
+num_smiles = 10000
+unique_molecules = false
+randomize_smiles = false
+temperature = 1.0

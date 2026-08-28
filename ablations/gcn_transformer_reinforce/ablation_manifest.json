@@ -1,0 +1,11 @@
+{
+  "variant": "GCN+Transformer+REINFORCE",
+  "graph_encoder": "GCN",
+  "sequence_generator": "Transformer",
+  "rl_algorithm": "REINFORCE",
+  "template": "../../core",
+  "large_checkpoints_copied": false,
+  "seed": 42,
+  "pretrain_launcher": "gpu_pretrain.sh",
+  "rl_launcher": "gpu_ablation.sh"
+}
