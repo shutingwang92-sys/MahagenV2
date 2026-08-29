@@ -1,94 +1,136 @@
-#归档
+# GAT-Trans-PPO Reproducibility Archive
 
-本目录按“代码与提交脚本完整归档、结果只保留每条实验线的最终版本”整理。
+This repository provides the code and Slurm submission scripts used in this
+study. To keep the public archive concise, only the final result set from each
+experimental track is included.
 
-## 研究逻辑
+## Study Design
 
-共享预测器均为同一 Chemprop 模型，生成模型与强化学习组合如下：
+All configurations use the same Chemprop property predictor. The molecular
+generator and reinforcement-learning components are organized as follows:
 
-| 类别 | 模型/设置 | 归档位置 |
+| Category | Model or setting | Archive location |
 |---|---|---|
-| 原始对照 | GCN + RNN + REINFORCE + Chemprop（原始运行：`gpu_rl_vgae_soft_congen_18`） | `results/model_comparison/original_gcn_rnn_reinforce_chemprop/` |
-| 完整模型 | GAT + Transformer + PPO + Chemprop，Mahalanobis 门控 0.7 | `results/model_comparison/full_gat_transformer_ppo_chemprop/` |
-| 消融 1 | GAT + RNN + REINFORCE | `results/ablation/gat_rnn_reinforce/` |
-| 消融 2 | GCN + Transformer + REINFORCE | `results/ablation/gcn_transformer_reinforce/` |
-| 消融 3 | GCN + RNN + PPO | `results/ablation/gcn_rnn_ppo/` |
-| 外部模型 | REINVENT4 | `results/external_baselines/reinvent4/` |
-| 外部模型 | GraphDiT | `results/external_baselines/graphdit/` |
+| Original framework | GCN + RNN + REINFORCE + Chemprop (original run: `gpu_rl_vgae_soft_congen_18`) | `results/model_comparison/original_gcn_rnn_reinforce_chemprop/` |
+| Full model | GAT + Transformer + PPO + Chemprop with a Mahalanobis gate level of 0.7 | `results/model_comparison/full_gat_transformer_ppo_chemprop/` |
+| Ablation 1 | GAT + RNN + REINFORCE | `results/ablation/gat_rnn_reinforce/` |
+| Ablation 2 | GCN + Transformer + REINFORCE | `results/ablation/gcn_transformer_reinforce/` |
+| Ablation 3 | GCN + RNN + PPO | `results/ablation/gcn_rnn_ppo/` |
+| External baseline | REINVENT4 | `results/external_baselines/reinvent4/` |
+| External baseline | GraphDiT | `results/external_baselines/graphdit/` |
 
-完整模型包含 seed 42、515、702 三个最终运行。seed 515 和 702 用于随机种子稳健性验证。
+The full model includes three final runs with random seeds 42, 515, and 702.
+Seeds 515 and 702 were used to assess robustness across random seeds.
 
-## Mahalanobis 门控敏感性
+## Mahalanobis-Gate Sensitivity
 
-敏感性结果位于 `results/mahalanobis_sensitivity/`：
+The sensitivity-analysis results are stored in
+`results/mahalanobis_sensitivity/`:
 
-- `gate_0.6/`：运行名 `rl_30_maha_property_quantity_gate06`，配置 `gate_tighten_q=0.4`。
-- `gate_0.7/`：最终采用版本 `rl_25_maha_property_quantity`，配置 `gate_tighten_q=0.3`。
-- `gate_0.8/`：运行名 `rl_31_maha_property_quantity_gate08`，配置 `gate_tighten_q=0.2`。
+- `gate_0.6/`: run `rl_30_maha_property_quantity_gate06`, configured with
+  `gate_tighten_q=0.4`.
+- `gate_0.7/`: selected final run `rl_25_maha_property_quantity`, configured
+  with `gate_tighten_q=0.3`.
+- `gate_0.8/`: run `rl_31_maha_property_quantity_gate08`, configured with
+  `gate_tighten_q=0.2`.
 
-这里的 0.6/0.7/0.8 是门控保留覆盖率，因此与 `gate_tighten_q` 满足 `coverage = 1 - gate_tighten_q`。
+Here, 0.6, 0.7, and 0.8 denote the retained gate coverage. Therefore,
+`coverage = 1 - gate_tighten_q`.
 
-## DFT 验证
+## DFT Reference Calculations
 
-`results/dft_validation/` 只保留最终汇总表、状态表、完成分子表和最终图，不包含 Gaussian 临时文件、scratch、逐任务日志或中间计算目录：
+`results/dft_validation/` contains only the final summary tables, status
+tables, completed-molecule tables, and figures. Gaussian temporary files,
+scratch data, per-task logs, and intermediate calculation directories are not
+included.
 
-- `full_model/`：完整模型 rl25；
-- `original_model/`：原始框架 `gpu_rl_vgae_soft_congen_18` 的候选分子重新筛选后，重新执行的 Top-100 Gaussian DFT 计算；最终统计采用成功完成且可解析的 99/100 个分子；
-- `reinvent4/`；
-- `graphdit/`。
+- `full_model/`: the full-model `rl_25` results.
+- `original_model/`: the Top-100 Gaussian DFT calculations rerun after
+  candidate reselection for the original `gpu_rl_vgae_soft_congen_18`
+  framework. The final statistics use the 99 of 100 molecules that completed
+  successfully and produced parseable outputs.
+- `reinvent4/`: the REINVENT4 results.
+- `graphdit/`: the GraphDiT results.
 
-## GraphDiT 来源与 checkpoint 说明
+## GraphDiT Source and Checkpoint
 
-GraphDiT 外部基线基于 Liu 等人公开的
-[Graph-DiT](https://github.com/liugangcode/Graph-DiT) 实现进行 OPV 数据适配；对应论文为
-[Graph Diffusion Transformers for Multi-Conditional Molecular Generation](https://arxiv.org/abs/2401.13858)。
-上游源码默认下载至 `external/Graph-DiT/`（该目录不纳入本仓库），本工作的 OPV 数据准备、训练、采样与分析脚本位于
-`baselines/graphdit_opv/` 和 `submit_scripts/external_baselines/graphdit/`。
+The GraphDiT external baseline was adapted to the OPV dataset from the public
+[Graph-DiT](https://github.com/liugangcode/Graph-DiT) implementation by Liu
+et al. The associated paper is
+[Graph Diffusion Transformers for Multi-Conditional Molecular Generation](https://arxiv.org/abs/2401.13858).
 
-本工作训练得到的 OPV GraphDiT 最终权重原始归档路径为
-`results/external_baselines/graphdit/final_run/checkpoints/opv_graphdit/last.ckpt`。
-该文件约 530 MB，GitHub 版本不直接收录；需要重新获得权重时，可使用
-`baselines/graphdit_opv/submit_graphdit_train.sh` 或
-`baselines/graphdit_opv/submit_graphdit_pipeline.sh` 基于上述上游源码和本项目配置重新训练。
-最终生成分子、统计表、图片和 DFT 验证汇总仍保留在 `results/external_baselines/graphdit/`
-与 `results/dft_validation/graphdit/`。
+By default, the upstream source should be downloaded to
+`external/Graph-DiT/`; this directory is excluded from the repository. The
+OPV data-preparation, training, sampling, and analysis scripts developed for
+this study are located in `baselines/graphdit_opv/` and
+`submit_scripts/external_baselines/graphdit/`.
 
-## 目录说明
+The final OPV GraphDiT checkpoint produced in this study was originally
+archived at:
 
-- `core/`：完整模型训练、奖励、生成与分析代码；正式提交入口统一放在 `submit_scripts/`。
-- `ablations/`：三个消融模型各自的代码、说明和提交脚本。
-- `baselines/`：REINVENT4 与 GraphDiT 的适配配置、数据准备和分析代码。
-- `external/`：REINVENT4 与 Graph-DiT 的默认本地下载位置；由 `.gitignore` 排除。
-- `submit_scripts/`：按完整模型、消融、外部基线和 DFT 分组的提交脚本副本，便于直接查找。
-- `assets/`：本地资产布局；大型权重由 `.gitignore` 排除，需另行下载或重新训练。
-- `results/`：论文所用最终结果。
-- `SOURCE_MAP.tsv`、`MANIFEST.txt`：仅供本地归档核对，因包含服务器来源信息而不上传。
+```text
+results/external_baselines/graphdit/final_run/checkpoints/opv_graphdit/last.ckpt
+```
 
-## 结果筛选规则
+The checkpoint is approximately 530 MB and is not included in the GitHub
+repository. It can be regenerated from the upstream source and this project's
+configuration with `baselines/graphdit_opv/submit_graphdit_train.sh` or
+`baselines/graphdit_opv/submit_graphdit_pipeline.sh`. The final generated
+molecules, statistical tables, figures, and DFT reference summaries remain
+available in `results/external_baselines/graphdit/` and
+`results/dft_validation/graphdit/`.
 
-每个 RL 结果目录保留：
+## Repository Layout
 
-- `final_rl_step_*.pt`；
-- `run_config.json`、`gate_stats.npz`、`rl_log.csv`；
-- 最终 `samples.selfies` 和 `offline_pulses.selfies`；
-- `outputs/` 下的最终 CSV、统计表和图片。
+- `core/`: full-model training, reward, generation, and analysis code. The
+  supported submission entry points are collected under `submit_scripts/`.
+- `ablations/`: code, documentation, and submission scripts for the three
+  ablation models.
+- `baselines/`: adaptation configurations, data-preparation code, and
+  analysis code for REINVENT4 and GraphDiT.
+- `external/`: default local download locations for REINVENT4 and Graph-DiT;
+  excluded through `.gitignore`.
+- `submit_scripts/`: organized copies of the full-model, ablation, external
+  baseline, and DFT submission scripts.
+- `assets/`: local asset layout. Large model weights are excluded through
+  `.gitignore` and must be downloaded separately or regenerated.
+- `results/`: final results used in the manuscript.
+- `SOURCE_MAP.tsv` and `MANIFEST.txt`: local archival records that are not
+  uploaded because they contain source-server information.
 
-本地归档仅保留最终权重，训练过程中的 `rl_step_*.pt` 已排除；GitHub 版本进一步排除所有大型权重。GraphDiT 保留 Hydra 配置、最终 SMILES 和最终分析输出，`data/processed/` 可由数据准备脚本重新生成。
+## Result-Retention Policy
 
-## 可移植路径与提交方式
+For each RL experiment, the local archival policy retains:
 
-GitHub版本不依赖原服务器的绝对路径。所有Slurm脚本从仓库根目录读取
-`REPO_ROOT`，共享路径定义位于 `scripts/common_env.sh`。推荐提交方式：
+- `final_rl_step_*.pt`;
+- `run_config.json`, `gate_stats.npz`, and `rl_log.csv`;
+- the final `samples.selfies` and `offline_pulses.selfies`; and
+- the final CSV files, statistical tables, and figures under `outputs/`.
+
+Intermediate `rl_step_*.pt` checkpoints are excluded from the local archive,
+and the public GitHub version additionally excludes all large weights.
+GraphDiT retains its Hydra configuration, final SMILES, and final analysis
+outputs. Its `data/processed/` directory can be regenerated with the provided
+data-preparation workflow.
+
+## Portable Paths and Job Submission
+
+The public version does not depend on absolute paths from the original server.
+All Slurm scripts read `REPO_ROOT` from the repository root, and shared path
+definitions are provided in `scripts/common_env.sh`.
+
+A typical full-model submission is:
 
 ```bash
-cd /path/to/TR-Molgen
+cd /path/to/GAT-Trans-PPO
 export REPO_ROOT="$PWD"
-# 仅当 conda 不在 PATH 中时设置：
+# Set this only if conda is not available on PATH:
 export CONDA_ROOT=/path/to/miniconda3
 sbatch submit_scripts/full_model/gpu_rl_25_maha_property_quantity.sh
 ```
 
-默认目录映射如下，可通过同名环境变量覆盖：
+The default path mappings below can be overridden with environment variables
+of the same names:
 
 - `CORE_ROOT=$REPO_ROOT/core`
 - `DATA_ROOT=$CORE_ROOT/data`
@@ -98,22 +140,39 @@ sbatch submit_scripts/full_model/gpu_rl_25_maha_property_quantity.sh
 - `REINVENT4_SRC=$REPO_ROOT/external/REINVENT4`
 - `GRAPHDIT_SRC=$REPO_ROOT/external/Graph-DiT`
 
-若第三方源码、数据、权重或Gaussian工作目录位于其他位置，请在提交前
-导出相应变量。REINVENT4与GraphDiT上游源码不需要复制进Git仓库，只需
-分别设置 `REINVENT4_SRC` 和 `GRAPHDIT_SRC` 指向下载后的源码目录。
+If third-party source code, data, weights, or Gaussian working directories are
+stored elsewhere, export the corresponding variables before submission. The
+REINVENT4 and GraphDiT upstream source trees do not need to be copied into this
+repository; set `REINVENT4_SRC` and `GRAPHDIT_SRC` to their local download
+locations.
 
-正式支持的Slurm入口统一位于 `submit_scripts/`；`core/` 中原服务器留下的
-历史提交脚本副本已由 `.gitignore` 排除，避免误用。DFT任务还需设置
-`GAUSSIAN_ROOT`，例如 `export GAUSSIAN_ROOT=/path/to/gaussian/root`。
+The formally supported Slurm entry points are under `submit_scripts/`.
+Historical submission scripts left under `core/` on the original server are
+excluded through `.gitignore` to prevent accidental use. DFT jobs additionally
+require `GAUSSIAN_ROOT`, for example:
 
-核心模型环境可通过 `conda env create -f environment.yml` 创建。该文件记录
-本研究实际核心依赖的版本；REINVENT4 与 GraphDiT 请分别按照其上游项目的
-环境说明安装，并通过上述环境变量指定源码位置。
+```bash
+export GAUSSIAN_ROOT=/path/to/gaussian/root
+```
 
-## 许可证
+Create the core model environment with:
 
-本仓库中由项目作者原创且有权许可的代码采用 [MIT License](LICENSE)。
+```bash
+conda env create -f environment.yml
+```
 
-REINVENT4、GraphDiT、Chemprop 及其他第三方项目、软件包、数据和模型仍分别
-遵循其上游许可证及使用条款。本仓库的 MIT License 不改变这些第三方内容的
-版权归属或许可条件；使用前请查阅相应上游项目的许可证。
+`environment.yml` records the core dependency versions used in this study.
+Install REINVENT4 and GraphDiT according to their respective upstream
+instructions, and use the environment variables above to point to their source
+directories.
+
+## License
+
+Code in this repository that is original to, and licensable by, the project
+authors is released under the [MIT License](LICENSE).
+
+REINVENT4, GraphDiT, Chemprop, and all other third-party projects, packages,
+data, and models remain subject to their respective upstream licenses and terms
+of use. This repository's MIT License does not change the ownership or license
+terms of third-party materials. Consult the corresponding upstream licenses
+before use.
