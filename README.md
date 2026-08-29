@@ -109,3 +109,11 @@ sbatch submit_scripts/full_model/gpu_rl_25_maha_property_quantity.sh
 核心模型环境可通过 `conda env create -f environment.yml` 创建。该文件记录
 本研究实际核心依赖的版本；REINVENT4 与 GraphDiT 请分别按照其上游项目的
 环境说明安装，并通过上述环境变量指定源码位置。
+
+## 许可证
+
+本仓库中由项目作者原创且有权许可的代码采用 [MIT License](LICENSE)。
+
+REINVENT4、GraphDiT、Chemprop 及其他第三方项目、软件包、数据和模型仍分别
+遵循其上游许可证及使用条款。本仓库的 MIT License 不改变这些第三方内容的
+版权归属或许可条件；使用前请查阅相应上游项目的许可证。
