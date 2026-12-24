@@ -1,0 +1,20 @@
+%oldchk=gaussian.chk
+%chk=gaussian_rerun.chk
+%nprocshared=32
+%mem=32GB
+#p opt=(CalcFC,MaxCycles=512,MaxStep=10) PBEPBE/def2SVP EmpiricalDispersion=GD3BJ Geom=Check Guess=Read SCF=(XQC,MaxCycle=512)
+
+MahagenV2 087_restart geometry optimization
+
+0 1
+
+--Link1--
+%chk=gaussian_rerun.chk
+%nprocshared=32
+%mem=32GB
+#p PBE1PBE/def2SVP Geom=Check Guess=Read SCF=(XQC,MaxCycle=512)
+
+MahagenV2 087_restart single point
+
+0 1
+

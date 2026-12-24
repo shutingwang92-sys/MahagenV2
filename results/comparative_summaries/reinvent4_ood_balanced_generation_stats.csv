@@ -1,2 +1,0 @@
-model,raw_sample_rows,raw_valid,raw_valid_frac,physical_rows,dedup_rows,dedup_over_raw,smiles_len_mean_physical,smiles_len_median_physical,smiles_len_mean_dedup,smiles_len_median_dedup,heavy_atoms_mean_physical,heavy_atoms_median_physical,heavy_atoms_mean_dedup,heavy_atoms_median_dedup,max_tanimoto_mean,max_tanimoto_median,max_tanimoto_q90
-reinvent4-V2-ablation-ood-balanced,10000,9922.0,0.9922,9694,9689,0.9689,62.178048277284915,62.0,62.1694705335948,62.0,43.19383123581597,42.0,43.18969965940757,42.0,0.3533706570666733,0.3404255319148936,0.4418604651162791

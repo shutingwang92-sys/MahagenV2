@@ -1,0 +1,35 @@
+%chk=gaussian.chk
+%nprocshared=32
+%mem=32GB
+#p opt PBEPBE/def2SVP EmpiricalDispersion=GD3BJ SCF=(XQC,MaxCycle=512)
+
+GraphDiT 091 geometry optimization
+
+0 1
+C   -1.439178  -1.394037   0.059003
+C   -0.237824  -0.488082   0.036343
+C    1.042655  -1.053953   0.151685
+C    2.178589  -0.249056   0.089780
+C    2.031982   1.123947  -0.086118
+N    0.791514   1.668224  -0.178242
+C   -0.345864   0.919425  -0.108144
+N   -1.614761   1.590428  -0.197528
+O   -1.668196   2.738671  -0.683973
+O   -2.733397   1.087517   0.425133
+H   -1.148270  -2.455945  -0.089484
+H   -2.137705  -1.126440  -0.761443
+H   -1.953693  -1.310873   1.038920
+H    1.164496  -2.122816   0.277806
+H    3.164906  -0.687501   0.170367
+H    2.904746   1.760490  -0.144106
+
+--Link1--
+%chk=gaussian.chk
+%nprocshared=32
+%mem=32GB
+#p PBE1PBE/def2SVP geom=check guess=read SCF=(XQC,MaxCycle=512)
+
+GraphDiT 091 single point
+
+0 1
+

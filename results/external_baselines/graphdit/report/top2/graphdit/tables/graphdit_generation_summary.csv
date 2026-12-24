@@ -1,2 +1,0 @@
-dataset,raw_samples_csv,property_csv,raw_generated_rows,raw_invalid_rows,duplicate_canonical_rows,valid_unique_property_rows,invalid_duplicate_or_dropped_rows
-graphdit,${REPO_ROOT}/core/graphdit_opv/outputs/graphdit_final_smiles.csv,${REPO_ROOT}/core/graphdit_opv/outputs/graphdit_samples_physical.csv,10000,8974,1,1025,8975

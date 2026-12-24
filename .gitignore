@@ -1,88 +1,14 @@
-# Local environments and secrets
-.env
-.env.*
-!.env.example
 __pycache__/
 *.py[cod]
-.ipynb_checkpoints/
-
-# Scheduler and program logs
-slurm-*.out
-slurm-*.err
+.venv/
+.env
 *.log
-logs/
-scratch/
-
-# Large trained weights and binary arrays (publish separately)
-*.ckpt
-*.pth
-*.joblib
-*.pkl
-*.pckl
-**/rl_step_*.pt
-**/final_rl_step_*.pt
-**/final_step_*.pt
-**/model.pt
-**/z_bank.npy
-
-# Regenerable third-party/data artifacts
-external/
-**/data/processed/
-**/runs/
-**/outputs/mols/
-**/tasks/task_*/
-
-# Large raw candidate archives; retain compact source-data/summary tables
-**/all_molecules*.csv
-**/rl_opv_summary_*.csv
-
-# Local archive bookkeeping (contains original filesystem provenance)
-SOURCE_MAP.tsv
-MANIFEST.txt
-VERIFICATION.txt
-core/organize_final_v1.sh
-core/replace_paths.py
-
-# Historical server-specific launcher copies. Portable entry points are under
-# submit_scripts/ and are the only supported Slurm launchers in this release.
-core/*.sh
-core/gpu/
-core/ablation_scripts/
-**/plt_simility.ipynb
-
-# Legacy one-off analysis helpers with embedded paths from the original server.
-# Final figures/tables produced by these scripts are retained under results/.
-core/analysis_scripts/
-core/build_frame_report.py
-core/plot_completed_gaussian_parity.py
-core/plot_reinvent4_r4_dft_diagonal.py
-core/plot_rl12_completed_dft_diagonal.py
-core/prepare_reinvent4_v2_raw_top100_gaussian.py
-core/requested_rl_stats.py
-core/requested_rl_generation_stats.csv
-**/code/analyze_circles_bottleneck.py
-**/code/build_06_12_excel_report.py
-**/code/build_13_14_excel_report.py
-**/code/build_rl06_12_integrated_summary.py
-**/code/build_rl09_12_additional_stats.py
-**/code/build_rl09_12_length_heavy_stats.py
-**/code/build_rl09_12_structure_quality_stats.py
-**/code/build_rl13_14_all_scaffold_stats.py
-**/code/build_top_percent_scaffold_report.py
-**/code/build_topk_scaffold_report.py
-**/code/compare_rl18_rl19_rl12.py
-**/code/dedup_molecules.py
-**/code/draw_figure1_framework.py
-**/code/fingerprint_similarity.py
-**/code/plot_latent_overlap.py
-**/code/plt_a.py
-**/code/plt_b_origin.py
-**/code/plt_gen_loss.py
-**/code/plt_vgae_loss.py
-**/code/scaffold_batch_analysis.py
-**/code/unscale_properties.py
-
-# Duplicate working reports; the curated final copies are under results/.
-baselines/*/report/
-baselines/graphdit_opv/graphdit_gaussian_*.csv
-baselines/reinvent4_opv/python_compat/chemprop
+*.chk
+*.fchk
+*.out
+*.err
+*.sh
+*.pbs
+*.slurm
+molecules.csv
+outputs/

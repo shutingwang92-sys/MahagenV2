@@ -1,2 +1,0 @@
-log_name,cover_str,validity,validity_nc,interval_diversity,sim/Frag,dist/FCD,sas/mae
-test,"Cover 15 (100.00%) atoms: {'B', 'Br', 'Te', 'C', 'Se', 'S', 'N', 'P', 'Li', 'As', 'F', 'Si', 'Cl', 'I', 'O'}",0.1067,0.1476,0.9194364914853674,0.7753268815729212,10.545952781860798,1.3460044
