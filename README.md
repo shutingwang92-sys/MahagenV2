@@ -45,6 +45,6 @@ Each folder contains Gaussian input files, a Top 100 candidate table and a table
 | MahagenV2 | [Gaussian](data/MahagenV2/inputs) | [Top 100](data/MahagenV2/top100.csv) | [99](data/MahagenV2/results.csv) |
 | Mahagen | [Gaussian](data/Mahagen/inputs) | [Top 100](data/Mahagen/top100.csv) | [99](data/Mahagen/results.csv) |
 | REINVENT4 | [Gaussian](data/REINVENT4/inputs) | [Top 100](data/REINVENT4/top100.csv) | [95](data/REINVENT4/results.csv) |
-| GraphDiT | [Gaussian](data/GraphDiT/inputs) | [Top 100](data/GraphDiT/top100.csv) | [88](data/GraphDiT/results.csv) |
+| GraphDiT | [Gaussian](data/GraphDiT/inputs) | [Top 100](data/GraphDiT/top100.csv) | [90](data/GraphDiT/results.csv) |
 
 Run each Gaussian input in a separate directory to avoid overwriting checkpoints. For MahagenV2 rank 087, the restart input uses the checkpoint from the initial run.
